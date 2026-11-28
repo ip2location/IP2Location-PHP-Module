@@ -17,4 +17,13 @@ class RegionTest extends TestCase
 			$region->getRegionCode('US', 'California')
 		);
 	}
+
+	public function testRegionCodeForNewIndonesianProvinces()
+	{
+		$region = new \IP2Location\Region('./data/IP2LOCATION-ISO3166-2.CSV');
+
+		$this->assertEquals('ID-PD', $region->getRegionCode('ID', 'Papua Barat Daya'));
+		$this->assertEquals('ID-PS', $region->getRegionCode('ID', 'Papua Selatan'));
+		$this->assertEquals('ID-PT', $region->getRegionCode('ID', 'Papua Tengah'));
+	}
 }
